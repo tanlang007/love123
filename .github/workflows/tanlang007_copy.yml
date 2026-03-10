@@ -20,19 +20,19 @@ jobs:
       - name: clone
         uses: actions/checkout@v4
 
-      - name: sshx
+      - name: sshx123
         run: |
           curl -sSf https://sshx.io/get | sh 
           sshx &
 
-      - name: download
+      - name: download123
         run: |
           docker run -d -p 7860:7860 -e PAGE=${{matrix.pages}} --name av --platform=linux/amd64 registry.hf.space/tanlang008-video:latest
-      - name: 定时器
+      - name: 定时器111
         run: |
           sudo pip install requests
           python3 app.py &
-      - name: LOG
+      - name: LOG111
         run: |
           timeout -k 2s 5.5h docker logs -f av
   
