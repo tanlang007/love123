@@ -1,0 +1,37 @@
+name: jable1
+
+on:
+  workflow_dispatch:
+
+concurrency: 
+  group: jable-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  jable2:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: clone
+        uses: actions/checkout@v4
+      
+      - name: sshx 
+        run: |
+          curl -sSf https://sshx.io/get | sh 
+          sshx &
+            
+      - name: download
+        run: |
+          docker run -d -p 7860:7860 -e PAGE=41 --name av --platform=linux/amd64 registry.hf.space/tanlang008-video:latest
+      - name: 定时器
+        run: |
+          sudo pip install requests
+          python3 app.py &
+      - name: LOG
+        run: |
+          docker attach av
+      - name: sleep
+        run: |
+          sleep 386400
+      
+
+

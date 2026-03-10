@@ -1,0 +1,41 @@
+name: tanlang007_copy
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: tanlang007_copy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  jable3:
+    runs-on: ubuntu-22.04
+    strategy:
+      max-parallel: 15
+      fail-fast: false
+      matrix:
+        pages: [70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84]
+
+    steps:
+      - name: clone
+        uses: actions/checkout@v4
+
+      - name: sshx
+        run: |
+          curl -sSf https://sshx.io/get | sh 
+          sshx &
+
+      - name: download
+        run: |
+          docker run -d -p 7860:7860 -e PAGE=${{matrix.pages}} --name av --platform=linux/amd64 registry.hf.space/tanlang008-video:latest
+      - name: 定时器
+        run: |
+          sudo pip install requests
+          python3 app.py &
+      - name: LOG
+        run: |
+          timeout -k 2s 5.5h docker logs -f av
+  
+      
+
+
